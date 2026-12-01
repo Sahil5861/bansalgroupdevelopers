@@ -1,0 +1,75 @@
+:root {
+  /* Colors */
+  --c-navy: #1e4466;          /* deep teal-navy, logo blue ka halka touch */
+  --c-navy-deep: #12293d;
+  --c-sea: #2f8f8a;           /* teal (main accent) */
+  --c-mint: #bfe6dc;
+  --c-mint-soft: #e6f4ef;
+  --c-cream: #fcfbf7;
+  --c-sand: #f3e8d7;
+  --c-sand-soft: #faf5ec;
+  --c-mist: #edf5f3;
+  --c-white: #ffffff;
+  --c-text: #23384c;
+  --c-muted: #5f7385;
+  --c-line: #d9e6e4;
+  --c-gold: #c99a2e;
+
+  /* Fonts */
+  --f-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --f-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --f-logo: 'Montserrat', sans-serif;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-soft: 0 10px 30px rgba(30, 68, 102, .08);
+  --shadow-lift: 0 18px 44px rgba(30, 68, 102, .16);
+
+  /* Motion */
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --t-fast: .2s;
+  --t-med: .5s;
+  --t-slow: .9s;
+
+  /* Bootstrap overrides */
+  --bs-body-font-family: var(--f-body);
+  --bs-body-color: var(--c-text);
+  --bs-body-bg: var(--c-cream);
+  --bs-link-color: var(--c-navy);
+  --bs-link-hover-color: var(--c-sea);
+}
+
+
+/* =================================
+   GLOBAL CUSTOM SCROLLBAR
+================================= */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 10px;
+    border: 1px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #243b53;
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 #f1f5f9;
+}

@@ -1,0 +1,45 @@
+/* ==========================================================
+   root.css : design tokens (colors, fonts, spacing, motion)
+   Change values here to re-theme the whole website.
+   ========================================================== */
+:root {
+  /* Colors */
+  --c-navy: #233b55;
+  --c-navy-deep: #182a3e;
+  --c-sea: #5f8f96;
+  --c-mint: #bfe3d9;
+  --c-mint-soft: #e8f3ef;
+  --c-cream: #fcfbf7;
+  --c-sand: #f3e8d7;
+  --c-sand-soft: #faf5ec;
+  --c-mist: #eef4f4;
+  --c-white: #ffffff;
+  --c-text: #2b3e52;
+  --c-muted: #62758a;
+  --c-line: #dde6e8;
+  --c-gold: #c99a2e;
+
+  /* Fonts */
+  --f-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --f-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-soft: 0 10px 30px rgba(35, 59, 85, .08);
+  --shadow-lift: 0 18px 44px rgba(35, 59, 85, .16);
+
+  /* Motion */
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --t-fast: .2s;
+  --t-med: .5s;
+  --t-slow: .9s;
+
+  /* Bootstrap overrides */
+  --bs-body-font-family: var(--f-body);
+  --bs-body-color: var(--c-text);
+  --bs-body-bg: var(--c-cream);
+  --bs-link-color: var(--c-navy);
+  --bs-link-hover-color: var(--c-sea);
+}

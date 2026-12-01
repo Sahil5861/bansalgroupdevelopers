@@ -1,0 +1,18 @@
+{
+    "primary": "#1e4466",
+    "primary_deep": "#12293d",
+    "accent": "#2f8f8a",
+    "background": "#fcfbf7",
+    "text": "#23384c",
+
+    
+    "muted": "#5f7385",
+    "surface": "#ffffff",
+    "mist": "#edf5f3",
+    "sand": "#f3e8d7",
+    "mint": "#bfe6dc",
+    "mint_soft": "#e6f4ef",
+    "line": "#d9e6e4",
+    "strip_bg": "#0043b4",
+    "gold": "#c99a2e"
+}

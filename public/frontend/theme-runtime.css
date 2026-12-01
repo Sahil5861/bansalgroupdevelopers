@@ -1,0 +1,343 @@
+/* ==========================================================
+   theme-runtime.css : Dynamic theme, font, dark mode & boxed layout
+   Loaded after root.css, style.css, and custom-select.css
+   ========================================================== */
+
+:root {
+    color-scheme: light;
+    --c-surface: #ffffff;
+    --c-heading: var(--c-navy);
+    --c-btn-primary-text: #ffffff;
+    --c-btn-accent-text: #ffffff;
+    --c-strip-bg: #0043b4;
+    --c-nav-bg: var(--c-cream);
+    --c-nav-stuck-bg: color-mix(in oklab, var(--c-cream) 94%, transparent);
+    --c-footer-bg: var(--c-navy);
+    --c-footer-text: rgba(252, 251, 247, 0.85);
+    --c-cta-bg: var(--c-mint);
+    --c-boxed-canvas: color-mix(in oklab, var(--c-cream) 86%, var(--c-navy));
+}
+
+html[data-theme-mode="dark"] {
+    color-scheme: dark;
+    --c-boxed-canvas: #06090d;
+}
+
+/* ---------- Typography & Headings ---------- */
+body {
+    font-family: var(--f-body);
+    background-color: var(--c-cream);
+    color: var(--c-text);
+}
+
+h1, h2, h3, h4, h5,
+.font-display,
+.accordion-button,
+.stat b,
+.timeline b {
+    font-family: var(--f-display);
+    color: var(--c-heading);
+}
+
+.brand,
+.brand-name,
+.eyebrow,
+.price,
+.review .who,
+.crumbs a,
+.link-arrow,
+.btn-ghost,
+.form-card label,
+.search-panel label {
+    color: var(--c-heading);
+}
+
+.brand-name,
+.splash-brand {
+    font-family: var(--f-logo, var(--f-display));
+}
+
+/* ---------- Top Strip & Sticky Navbar ---------- */
+.top-strip {
+    background: var(--c-strip-bg);
+}
+
+.site-nav {
+    background: var(--c-nav-bg);
+    border-bottom: 1px solid var(--c-line);
+}
+
+.site-nav.is-stuck {
+    background: var(--c-nav-stuck-bg);
+}
+
+.site-nav .nav-link {
+    color: var(--c-text);
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+    color: var(--c-sea);
+}
+
+.menu-toggle {
+    color: var(--c-heading);
+}
+
+/* ---------- Buttons ---------- */
+.btn-navy {
+    --bs-btn-color: var(--c-btn-primary-text);
+    --bs-btn-bg: var(--c-navy);
+    --bs-btn-border-color: var(--c-navy);
+    --bs-btn-hover-color: var(--c-btn-primary-text);
+    --bs-btn-hover-bg: var(--c-navy-deep);
+    --bs-btn-hover-border-color: var(--c-navy-deep);
+    --bs-btn-active-bg: var(--c-navy-deep);
+    --bs-btn-active-border-color: var(--c-navy-deep);
+}
+
+.btn-ghost {
+    border-color: var(--c-line);
+    color: var(--c-heading);
+}
+
+.btn-ghost:hover {
+    background: var(--c-navy);
+    border-color: var(--c-navy);
+    color: var(--c-btn-primary-text);
+}
+
+.link-arrow:hover {
+    color: var(--c-sea);
+}
+
+/* ---------- Cards & Surfaces ---------- */
+.prop-card,
+.search-panel,
+.form-card,
+.value-card,
+.filter-tabs button {
+    background: var(--c-surface);
+    color: var(--c-text);
+}
+
+.prop-card,
+.value-card,
+.form-card {
+    border: 1px solid var(--c-line);
+}
+
+.filter-tabs button {
+    border-color: var(--c-line);
+    color: var(--c-heading);
+}
+
+.filter-tabs button:hover {
+    border-color: var(--c-navy);
+}
+
+.filter-tabs button.active {
+    background: var(--c-navy);
+    border-color: var(--c-navy);
+    color: var(--c-btn-primary-text);
+}
+
+.badge-tag {
+    background: var(--c-surface);
+    color: var(--c-heading);
+}
+
+.badge-sale {
+    background: var(--c-navy);
+    color: var(--c-btn-primary-text);
+}
+
+.badge-sale.rent {
+    background: var(--c-sea);
+    color: var(--c-btn-accent-text);
+}
+
+.prop-go,
+.round-btn {
+    background: var(--c-surface);
+    color: var(--c-heading);
+}
+
+.prop-card:hover .prop-go {
+    background: var(--c-navy);
+    color: var(--c-btn-primary-text);
+}
+
+/* ---------- Sections ---------- */
+.bg-mist,
+.page-hero {
+    background: var(--c-mist);
+}
+
+.bg-sand {
+    background: var(--c-sand);
+}
+
+.cta {
+    background: var(--c-cta-bg);
+}
+
+.cta h2,
+.cta h2 em,
+.cta .eyebrow {
+    color: var(--c-heading);
+}
+
+.cta .lead-soft {
+    color: var(--c-text);
+}
+
+/* ---------- Hero Text Always Contrasts With Dark Scrim ---------- */
+.hero h1,
+.hero h2,
+.hero .eyebrow,
+.quote-band h2 {
+    color: #ffffff;
+}
+
+.hero h1 em,
+.hero h2 em {
+    color: var(--c-gold, #f3e8d7);
+}
+
+.btn-cream {
+    --bs-btn-color: #182a3e;
+    --bs-btn-bg: #f3e8d7;
+    --bs-btn-border-color: #f3e8d7;
+    --bs-btn-hover-color: #12293d;
+    --bs-btn-hover-bg: #ffffff;
+    --bs-btn-hover-border-color: #ffffff;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: var(--c-footer-bg);
+    color: var(--c-footer-text);
+}
+
+.site-footer .brand,
+.site-footer .brand-name,
+.site-footer h4 {
+    color: #fcfbf7;
+}
+
+.site-footer .brand-sub {
+    color: var(--c-gold, #bfe6dc);
+}
+
+.site-footer a {
+    color: var(--c-footer-text);
+}
+
+.site-footer a:hover {
+    color: var(--c-sea);
+}
+
+/* ---------- Dark Mode Specific Refinements ---------- */
+html[data-theme-mode="dark"] .form-control,
+html[data-theme-mode="dark"] .form-select,
+html[data-theme-mode="dark"] .form-card .form-control,
+html[data-theme-mode="dark"] .form-card .form-select {
+    background-color: var(--c-cream);
+    color: var(--c-text);
+    border-color: var(--c-line);
+}
+
+html[data-theme-mode="dark"] .form-control::placeholder {
+    color: var(--c-muted);
+}
+
+html[data-theme-mode="dark"] .accordion-item,
+html[data-theme-mode="dark"] .accordion-button {
+    background-color: var(--c-surface);
+    color: var(--c-heading);
+}
+
+html[data-theme-mode="dark"] .accordion-button:not(.collapsed) {
+    background-color: var(--c-mint-soft);
+    color: var(--c-heading);
+}
+
+html[data-theme-mode="dark"] .accordion-button::after {
+    filter: invert(0.85);
+}
+
+html[data-theme-mode="dark"] .custom-select-trigger,
+html[data-theme-mode="dark"] .custom-select-dropdown,
+html[data-theme-mode="dark"] .custom-select-search {
+    background: var(--c-surface);
+    color: var(--c-text);
+    border-color: var(--c-line);
+}
+
+html[data-theme-mode="dark"] .custom-select-option {
+    color: var(--c-text);
+}
+
+html[data-theme-mode="dark"] .custom-select-option:hover,
+html[data-theme-mode="dark"] .custom-select-option.selected {
+    background: var(--c-mist);
+    color: var(--c-sea);
+}
+
+html[data-theme-mode="dark"] .enquiry-modal .modal-content {
+    background: var(--c-surface);
+    color: var(--c-text);
+    border: 1px solid var(--c-line);
+}
+
+html[data-theme-mode="dark"] .enquiry-modal .modal-header {
+    background: var(--c-mist);
+    border-bottom-color: var(--c-line);
+}
+
+html[data-theme-mode="dark"] .enquiry-modal .modal-title,
+html[data-theme-mode="dark"] .enquiry-modal .form-label {
+    color: var(--c-heading);
+}
+
+html[data-theme-mode="dark"] .enquiry-modal .btn-close {
+    filter: invert(1);
+}
+
+html[data-theme-mode="dark"] .pagination .page-link {
+    background: var(--c-surface);
+    border-color: var(--c-line);
+    color: var(--c-heading);
+}
+
+html[data-theme-mode="dark"] .pagination .page-item.active .page-link,
+html[data-theme-mode="dark"] .pagination .page-link:hover {
+    background: var(--c-navy);
+    border-color: var(--c-navy);
+    color: var(--c-btn-primary-text);
+}
+
+html[data-theme-mode="dark"] .text-muted {
+    color: var(--c-muted) !important;
+}
+
+/* ---------- Boxed Layout ---------- */
+html[data-theme-layout="boxed"] {
+    background: var(--c-boxed-canvas);
+}
+
+html[data-theme-layout="boxed"] body {
+    max-width: 1320px;
+    margin-inline: auto;
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.16);
+    min-height: 100vh;
+    border-inline: 1px solid var(--c-line);
+}
+
+@media (max-width: 1340px) {
+    html[data-theme-layout="boxed"] body {
+        max-width: 100%;
+        border-inline: 0;
+    }
+}

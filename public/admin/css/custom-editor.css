@@ -1,0 +1,372 @@
+/*!
+ * CustomEditor styles. Uses only the variables defined in root.css (load root.css first).
+ * The `.ce-content` block is shared by the editor surface, the preview and (recommended)
+ * the public pages that render the saved HTML: <div class="ce-content">{!! $html !!}</div>
+ */
+
+.ce-editor [hidden],
+.custom-editor[hidden] { display: none !important; }
+
+/* ---------- Shell ---------- */
+.ce-editor {
+  --ce-btn: 34px;
+  position: relative;
+  background: var(--c-white);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 2px rgba(35, 59, 85, .05);
+  color: var(--c-text);
+  font-family: var(--f-body);
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.ce-editor:focus-within {
+  border-color: var(--c-sea);
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- Toolbar ---------- */
+.ce-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 2px;
+  padding: 6px 8px;
+  background: var(--c-navy);
+  border-radius: calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px) 0 0;
+}
+.ce-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 6px;
+  margin-right: 4px;
+  border-right: 1px solid rgba(255, 255, 255, .16);
+}
+.ce-group:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+
+.ce-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--ce-btn);
+  height: var(--ce-btn);
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--c-white);
+  font: 600 13px/1 var(--f-body);
+  cursor: pointer;
+  transition: background-color .15s var(--ease), color .15s var(--ease);
+}
+.ce-btn .bi { font-size: 16px; line-height: 1; }
+.ce-btn:hover { background: rgba(255, 255, 255, .14); }
+.ce-btn:focus-visible { outline: 0; box-shadow: 0 0 0 2px var(--c-mint); }
+.ce-btn.is-active { background: var(--c-mint); color: var(--c-navy-deep); }
+.ce-btn:disabled { opacity: .35; cursor: not-allowed; background: transparent; }
+.ce-btn-text { padding: 0 10px; }
+
+/* Format dropdown */
+.ce-dropdown { position: relative; }
+.ce-btn-select { min-width: 132px; justify-content: space-between; padding: 0 10px; }
+.ce-btn-select .bi { font-size: 11px; }
+.ce-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  min-width: 230px;
+  padding: 6px;
+  background: var(--c-white);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+}
+.ce-menu button {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--c-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .15s var(--ease);
+}
+.ce-menu button:hover { background: var(--c-mist); }
+.ce-menu button.is-active { background: var(--c-mint-soft); color: var(--c-navy); }
+.ce-menu [data-format="h1"] { font: 600 1.6rem/1.2 var(--f-display); }
+.ce-menu [data-format="h2"] { font: 600 1.4rem/1.2 var(--f-display); }
+.ce-menu [data-format="h3"] { font: 600 1.2rem/1.2 var(--f-display); }
+.ce-menu [data-format="h4"] { font: 600 1.05rem/1.2 var(--f-display); }
+.ce-menu [data-format="h5"] { font: 600 .95rem/1.2 var(--f-display); }
+.ce-menu [data-format="h6"] { font: 600 .85rem/1.2 var(--f-display); }
+.ce-menu [data-format="blockquote"] { border-left: 3px solid var(--c-sea); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--c-muted); }
+.ce-menu [data-format="pre"] { font: .85rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* ---------- Mode bar (source / preview) ---------- */
+.ce-modebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--c-mint-soft);
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-navy);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+
+/* ---------- Body panes ---------- */
+.ce-body { position: relative; background: var(--c-white); }
+.ce-surface,
+.ce-preview {
+  height: var(--ce-height, 320px);
+  overflow: auto;
+  padding: 16px 18px;
+  background: var(--c-white);
+}
+.ce-surface { position: relative; outline: 0; resize: vertical; }
+.ce-surface.ce-empty::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  color: var(--c-muted);
+  opacity: .75;
+  pointer-events: none;
+}
+.ce-source {
+  display: block;
+  width: 100%;
+  height: var(--ce-height, 320px);
+  padding: 14px 16px;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  background: var(--c-cream);
+  color: var(--c-navy-deep);
+  font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ce-source,
+.ce-preview { border-radius: 0 0 calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px); }
+
+/* ---------- Content typography (shared with public pages) ---------- */
+.ce-content {
+  font-family: var(--f-body);
+  /* font-size: 1rem; */
+  /* line-height: 1.7; */
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+.ce-content::after { content: ''; display: table; clear: both; }
+.ce-content > :first-child { margin-top: 0; }
+.ce-content p { margin: 0 0 .9em; }
+.ce-content h1, .ce-content h2, .ce-content h3,
+.ce-content h4, .ce-content h5, .ce-content h6 {
+  margin: 1.2em 0 .5em;
+  font-family: var(--f-display);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--c-navy);
+}
+.ce-content h1 { font-size: 1.9rem; }
+.ce-content h2 { font-size: 1.6rem; }
+.ce-content h3 { font-size: 1.35rem; }
+.ce-content h4 { font-size: 1.15rem; }
+.ce-content h5 { font-size: 1rem; }
+.ce-content h6 { font-size: .9rem; text-transform: uppercase; letter-spacing: .04em; }
+.ce-content blockquote {
+  margin: 0 0 1em;
+  padding: .6em 1em;
+  border-left: 4px solid var(--c-sea);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--c-mist);
+  color: var(--c-muted);
+}
+.ce-content pre {
+  margin: 0 0 1em;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--c-navy-deep);
+  color: var(--c-mint-soft);
+  font: .85rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+.ce-content a { color: var(--c-sea); text-decoration: underline; text-underline-offset: 2px; }
+.ce-content a:hover { color: var(--c-navy); }
+.ce-content ul, .ce-content ol { margin: 0 0 .9em; padding-left: 1.6em; }
+.ce-content hr { margin: 1.4em 0; border: 0; border-top: 1px solid var(--c-line-strong); opacity: 1; }
+.ce-content img { max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+.ce-surface img { cursor: pointer; }
+.ce-surface img[data-ce-selected] { outline: 2px solid var(--c-sea); outline-offset: 2px; }
+
+/* ---------- Image bar & resize handle ---------- */
+.ce-imgbar {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: var(--c-navy);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lift);
+}
+.ce-imgbar .ce-btn { min-width: 30px; height: 30px; }
+.ce-imgbar input {
+  width: 170px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .1);
+  color: var(--c-white);
+  font: 13px var(--f-body);
+}
+.ce-imgbar input::placeholder { color: rgba(255, 255, 255, .6); }
+.ce-imgbar input:focus { outline: 0; border-color: var(--c-mint); }
+.ce-handle {
+  position: absolute;
+  z-index: 20;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--c-white);
+  border-radius: 4px;
+  background: var(--c-sea);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+.ce-handle[data-side="left"] { cursor: nesw-resize; }
+
+/* ---------- Link dialog ---------- */
+.ce-dialog {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px 12px;
+  overflow: auto;
+  background: rgba(24, 42, 62, .35);
+  border-radius: 0 0 calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px);
+}
+.ce-dialog-panel {
+  width: min(420px, 100%);
+  padding: 16px;
+  background: var(--c-cream);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+}
+.ce-dialog-title { margin: 0 0 12px; font: 600 1.1rem/1.2 var(--f-display); color: var(--c-navy); }
+.ce-field { margin-bottom: 10px; }
+.ce-field label { display: block; margin-bottom: 4px; font-size: .8125rem; font-weight: 600; color: var(--c-navy); }
+.ce-field input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--c-white);
+  color: var(--c-text);
+  font: inherit;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.ce-field input:focus { outline: 0; border-color: var(--c-sea); box-shadow: var(--focus-ring); }
+.ce-field input::placeholder { color: var(--c-muted); opacity: .7; }
+.ce-check { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: .875rem; cursor: pointer; }
+.ce-dialog-error {
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--c-danger-bg);
+  color: var(--c-danger);
+  font-size: .8125rem;
+}
+.ce-dialog-actions { display: flex; align-items: center; gap: 8px; }
+.ce-spacer { flex: 1; }
+
+.ce-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: 600 .8125rem/1 var(--f-body);
+  cursor: pointer;
+  transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.ce-action:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
+.ce-action-primary { background: var(--c-navy); color: var(--c-white); }
+.ce-action-primary:hover { background: var(--c-navy-deep); }
+.ce-action-ghost { background: var(--c-white); border-color: var(--c-line-strong); color: var(--c-navy); }
+.ce-action-ghost:hover { background: var(--c-mist); }
+.ce-action-danger { background: var(--c-danger-bg); color: var(--c-danger); }
+.ce-action-danger:hover { background: var(--c-danger); color: var(--c-white); }
+
+/* ---------- Upload loading overlay ---------- */
+.ce-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, .78);
+  color: var(--c-navy);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.ce-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--c-line-strong);
+  border-top-color: var(--c-sea);
+  border-radius: 50%;
+  animation: ce-spin .7s linear infinite;
+}
+.ce-progress { width: 160px; height: 6px; overflow: hidden; border-radius: 6px; background: var(--c-line); }
+.ce-progress span { display: block; width: 0; height: 100%; background: var(--c-sea); transition: width .15s var(--ease); }
+@keyframes ce-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Status line ---------- */
+.ce-status { font-size: .8125rem; border-radius: 0 0 calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px); }
+.ce-status:not(:empty) { padding: 7px 12px; border-top: 1px solid var(--c-line); }
+.ce-status.is-ok { background: var(--c-ok-bg); color: var(--c-ok); }
+.ce-status.is-error { background: var(--c-danger-bg); color: var(--c-danger); }
+.ce-status.is-info { background: var(--c-info-bg); color: var(--c-info); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+  .ce-btn-label { display: none; }
+  .ce-btn-text { padding: 0 6px; }
+}
+@media (max-width: 575.98px) {
+  .ce-toolbar { padding: 6px; }
+  .ce-group { border-right: 0; margin-right: 2px; padding-right: 2px; }
+  .ce-surface, .ce-preview { padding: 12px 14px; }
+  .ce-surface.ce-empty::before { top: 12px; left: 14px; }
+  .ce-imgbar { flex-wrap: wrap; max-width: calc(100% - 8px); }
+  .ce-imgbar input { width: 130px; }
+  .ce-menu { min-width: 200px; }
+}
+@media (pointer: coarse) {
+  .ce-editor { --ce-btn: 40px; }
+  .ce-handle { width: 20px; height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ce-editor *, .ce-editor { transition: none !important; }
+}

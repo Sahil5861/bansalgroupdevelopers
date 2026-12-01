@@ -1,0 +1,12 @@
+
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /login
+Disallow: /register
+Disallow: /password/
+Disallow: /logout
+Disallow: /api/
+
+Sitemap: https://bansalgroupdevelopers.com/sitemap.xml

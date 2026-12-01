@@ -1,0 +1,87 @@
+/* ==========================================================
+   admin/root.css : design tokens for the admin area
+   Same palette and fonts as the public website.
+   ========================================================== */
+:root {
+  /* Brand colors */
+  --c-navy: #233b55;
+  --c-navy-deep: #182a3e;
+  --c-sea: #5f8f96;
+  --c-mint: #bfe3d9;
+  --c-mint-soft: #e8f3ef;
+  --c-cream: #fcfbf7;
+  --c-sand: #f3e8d7;
+  --c-mist: #eef4f4;
+  --c-white: #ffffff;
+  --c-text: #2b3e52;
+  --c-muted: #62758a;
+  --c-line: #dde6e8;
+  --c-line-strong: #c5d3d6;
+
+  /* Status colors */
+  --c-ok: #3f8f6b;
+  --c-ok-bg: #e2f2ea;
+  --c-warn: #b97a1c;
+  --c-warn-bg: #fbefd7;
+  --c-danger: #c0463f;
+  --c-danger-bg: #fae6e4;
+  --c-info: #3f7db0;
+  --c-info-bg: #e3eef8;
+
+  /* Fonts */
+  --f-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --f-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Shape and depth */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-soft: 0 6px 20px rgba(35, 59, 85, .07);
+  --shadow-lift: 0 18px 44px rgba(35, 59, 85, .18);
+  --focus-ring: 0 0 0 .22rem rgba(95, 143, 150, .25);
+
+  /* Layout */
+  --sidebar-w: 264px;
+  --topbar-h: 68px;
+
+  /* Motion */
+  --ease: cubic-bezier(.22, .8, .24, 1);
+
+  /* Bootstrap overrides */
+  --bs-body-font-family: var(--f-body);
+  --bs-body-color: var(--c-text);
+  --bs-body-bg: var(--c-cream);
+}
+
+
+/* =================================
+   GLOBAL CUSTOM SCROLLBAR
+================================= */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 10px;
+    border: 1px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #243b53;
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 #f1f5f9;
+}
