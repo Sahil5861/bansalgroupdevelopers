@@ -132,6 +132,9 @@
 
             editingFaqId = data.id;
 
+            console.log('data : ', data);
+            
+
             $('[name=id]').val(data.id);
 
             let status = Number(data.status) === 1 ? 1 : 0;
@@ -142,6 +145,7 @@
 
             
             $('#shortDesc').val(data.short_desc || '');
+            $('#metaContent').val(data.meta_content || '');
             // Description
             $('#pageContent').customEditor( 'setContent', data.page_content || '', true);
 

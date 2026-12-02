@@ -184,7 +184,6 @@
             <div class="col-md-5">
                 <select name="features[0][feature_id]"
                         data-cselect=""
-                        data-search
                         class="form-control"
                         required>
 
@@ -234,6 +233,8 @@
             $('#locationTitle').val(data.name || '');
             $('#locationSlug').val(data.slug || '');
             $('#propertyMeta').val(data.meta_content || '');
+            $('#propertyMeta').val(data.meta_content || '');
+            $('#loction_short_desc').val(data.short_desc || '');
 
             // Category
             $('#category_id')
@@ -830,7 +831,7 @@
 
             row.innerHTML = `
                 <div class="col-md-5">
-                    <select name="features[${featureIndex}][feature_id]" data-search data-cselect=""
+                    <select name="features[${featureIndex}][feature_id]" data-cselect=""
                             class="form-control" required>
                         <option value="">Select Feature</option>
 

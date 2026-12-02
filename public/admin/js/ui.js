@@ -144,7 +144,24 @@
         $cs.addClass('open'); $trig.attr('aria-expanded', 'true');
         $panel.addClass('show'); place();
         closers.push(close);
-        (searchable ? $search.find('input') : $panel).trigger('focus');
+
+        // (searchable ? $search.find('input') : $panel).trigger('focus');
+        if (searchable) {
+            var input = $search.find('input')[0];
+        
+            if (input) {
+                setTimeout(function () {
+                    input.focus();
+        
+                    // Debug
+                    console.log('Search focused:', document.activeElement === input);
+                }, 50);
+            }
+        } else {
+            $panel.trigger('focus');
+        }
+
+
         $(window).on('resize.cs' + uid + ' scroll.cs' + uid, place);
         document.addEventListener('scroll', place, true);
       }

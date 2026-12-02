@@ -194,7 +194,7 @@ $isThemePreview = request()->boolean('theme_preview');
         <meta name="theme-color" content="{{ $themeBackground }}">
 
         <link rel="canonical" href="{{ url()->current() }}">
-        {{-- Open Graph / Facebook --}}
+        {{-- Open Graph / Facebook --}} 
         <meta property="og:type" content="website">
         <meta property="og:locale" content="en_US">
         <meta property="og:site_name" content="{{ env('SITE_NAME') }}">
@@ -208,9 +208,16 @@ $isThemePreview = request()->boolean('theme_preview');
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
         <link href="{{ asset('frontend/root.css') }}?v=1.2" rel="stylesheet">
-        <link href="{{ asset('frontend/style.css') }}?v=1.3.7" rel="stylesheet">
+        <link href="{{ asset('frontend/style.css') }}?v=1.3.8" rel="stylesheet">
         <link href="{{ asset('frontend/custom-select.css') }}" rel="stylesheet">
-        <link href="{{ asset('frontend/theme-runtime.css') }}?v=1.1" rel="stylesheet">
+        <link href="{{ asset('frontend/theme-runtime.css') }}?v=1.2" rel="stylesheet">
+
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T46LMKB6"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        </script>
 
         <style>
             :root {
@@ -246,7 +253,7 @@ $isThemePreview = request()->boolean('theme_preview');
         @php
             $favicon = isset($settings->site_favicon) ? asset('storage/'.$settings->site_favicon) : asset('frontend/images/site-logo2.png');
         @endphp
-        <link rel="icon" type="image/png" href="{{ $favicon }}">
+        <link rel="icon" type="image/png" href="{{ $themeLogo }}">
 
         @stack('css')
         <noscript>
@@ -315,7 +322,7 @@ $isThemePreview = request()->boolean('theme_preview');
         <script src="{{ asset('frontend/script.js') }}"></script>
         <script src="{{ asset('frontend/custom-select.js') }}?v=1.7"></script>
         @if ($isThemePreview)
-            <script src="{{ asset('frontend/theme-preview.js') }}?v=1.1"></script>
+            <script src="{{ asset('frontend/theme-preview.js') }}?v=1.2"></script>
         @endif
         @stack('js')
 

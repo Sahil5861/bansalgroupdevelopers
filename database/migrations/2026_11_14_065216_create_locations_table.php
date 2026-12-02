@@ -20,6 +20,7 @@ return new class extends Migration
             ->constrained('categories')
             ->nullOnDelete();
 
+            $table->text('short_desc')->nullable();
             $table->text('description')->nullable();
             $table->text('meta_content')->nullable();
 

@@ -57,6 +57,7 @@
         root.style.setProperty('--c-navy-deep', preset.primary_deep || theme.primary);
 
         root.style.setProperty('--c-sea', theme.accent);
+        root.style.setProperty('--c-accent', theme.accent);
         root.style.setProperty('--c-cream', theme.background);
         root.style.setProperty('--c-text', theme.text);
 

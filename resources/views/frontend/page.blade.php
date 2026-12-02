@@ -4,7 +4,7 @@
     @isset($page->meta_content)
         {!! $page->meta_content !!}
         <meta name="twitter:image" content="{{ asset('storage' . '/' . $page->image) }}">
-        <meta name="twitter:image:alt" content="{{ $location->name }}">
+        <meta name="twitter:image:alt" content="{{ $page->title }}">
         <meta name="twitter:site" content="">
         <meta property="og:image" content="{{ asset('storage' . '/' . $page->image) }}">
         <meta property="og:image:secure_url" content="{{ asset('storage' . '/' . $page->image) }}">
@@ -169,7 +169,7 @@
 @section('main')
 
     {{-- Location Details --}}
-    <section class="pb-5">
+    <section class="section-pad">
         <div class="container position-relative">
 
             <div class="row justify-content-center">

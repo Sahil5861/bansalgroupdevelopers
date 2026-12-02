@@ -123,6 +123,11 @@
                             <div class="preview-section mt-3" id="imagePreview"></div>
                         </div>
 
+                        <div class="col-md-12">
+                            <label for="short_desc">Short Desc*</label>
+                            <textarea name="short_desc" id="loction_short_desc" cols="30" rows="2" class="form-control" placeholder="Short Description"></textarea>
+                        </div>
+
                         <div class="col-12">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <div>
@@ -142,7 +147,7 @@
                                 <div class="row g-2 align-items-center feature-row mb-2">
 
                                     <div class="col-md-5">
-                                        <select name="features[0][feature_id]" class="form-control" required data-search data-cselect="">
+                                        <select name="features[0][feature_id]" class="form-control" required data-cselect="">
                                             <option value="">Select Feature</option>
                                             @foreach ($features as $feature)
                                                 <option data-icon="{{ $feature->icon }}" value="{{ $feature->id }}">

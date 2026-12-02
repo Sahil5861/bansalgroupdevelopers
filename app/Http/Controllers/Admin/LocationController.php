@@ -89,6 +89,7 @@ class LocationController extends Controller
                 'slug' => $loc->slug,
                 'category_id' => $loc->category_id,
                 'features'  => $features,
+                'short_desc' => $loc->short_desc,
                 'description' => $loc->description,
                 'status' => $loc->status,
                 'listing_for' => $loc->listing_for,
@@ -120,6 +121,7 @@ class LocationController extends Controller
         $request->validate([
             'title' => 'required',
             'category_id' => 'required',
+            'short_desc' => 'required',
             'description' => 'nullable',
             'status' => 'nullable',
             'listing_for.*' => 'required|in:sale,purchase,rent',
@@ -139,6 +141,7 @@ class LocationController extends Controller
         $loc->slug = $slug;
         $loc->listing_for = $request->listing_for;
         $loc->category_id = $request->category_id;
+        $loc->short_desc = $request->short_desc;
         $loc->description = $request->description;
         $loc->meta_content = $request->meta_content;
         $loc->status = $request->status;

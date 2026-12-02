@@ -225,7 +225,7 @@
 
 
 
-    <div class="theme-modal-overlay" id="themeCreateOverlay">
+    {{-- <div class="theme-modal-overlay" id="themeCreateOverlay">
         <div class="theme-create-modal">
 
             <div class="theme-modal-head">
@@ -315,7 +315,7 @@
             </form>
 
         </div>
-    </div>
+    </div> --}}
 
 </div>
 

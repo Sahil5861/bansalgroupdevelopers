@@ -248,7 +248,7 @@
 
         <h2>
             Every great future<br>
-            <em>starts with the right space.</em>
+            <em class="text-white">starts with the right space.</em>
         </h2>
 
     </div>

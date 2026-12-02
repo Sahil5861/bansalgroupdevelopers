@@ -18,7 +18,7 @@
     <link rel="stylesheet"href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css">
     <link href="{{ asset('admin/root.css') }}?v=1.3" rel="stylesheet">
     <link href="{{ asset('admin/style.css') }}?v=1.2.4" rel="stylesheet">
-    <link href="{{ asset('admin/css/themebutton.css') }}?v=1.2.7" rel="stylesheet">
+    <link href="{{ asset('admin/css/themebutton.css') }}?v=1.2.9" rel="stylesheet">
 
     <link href="{{ asset('admin/css/custom-editor.css') }}?v=1.1" rel="stylesheet">
     @php

@@ -348,7 +348,7 @@
 
             <h2>
                 Every great investment<br>
-                <em>starts with the right property.</em>
+                <em class="text-white">starts with the right property.</em>
             </h2>
         </div>
     </section>

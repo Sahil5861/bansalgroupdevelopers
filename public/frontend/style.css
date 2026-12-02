@@ -68,6 +68,7 @@ h3 em,
 .font-display em {
   font-style: italic;
   font-weight: 400;
+  color: var(--c-accent);
 }
 
 .display-title {
@@ -1309,7 +1310,8 @@ h3 em,
 }
 
 .site-footer a:hover {
-  color: var(--c-mint);
+  /* color: var(--c-mint); */
+  color: #fff;
 }
 
 .site-footer ul {

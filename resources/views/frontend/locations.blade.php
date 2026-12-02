@@ -98,9 +98,9 @@
                                 <h3>{{ $location->name }}</h3>
     
                                 @if($location->description)
-                                    <p class="text-muted mt-2">
+                                    <p class="text-muted mt-2" style="font-size: 12px;">
                                         {{ \Illuminate\Support\Str::limit(
-                                            strip_tags($location->description),
+                                            strip_tags($location->short_desc),
                                             110
                                         ) }}
                                     </p>
