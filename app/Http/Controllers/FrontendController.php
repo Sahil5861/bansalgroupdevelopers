@@ -8,6 +8,8 @@ use App\Models\Property;
 use App\Models\Location;
 use App\Models\SitePage;
 use App\Models\Testimonial;
+
+use App\Models\ThemePreset;
 use App\Models\Faq;
 use App\Models\Enquiry;
 use App\Models\Setting;
@@ -26,6 +28,11 @@ class FrontendController extends Controller
     public function __construct()
     {
         $settings = Setting::first();
+
+        $theme_id = $settings->theme_id;
+        $theme = ThemePreset::first();  
+
+        $settings->site_logo = $theme->logo;
         
         $locations = Location::where('status',1 )->get();
         $pages = SitePage::where('status',1 )->get();
@@ -190,15 +197,18 @@ class FrontendController extends Controller
         }
 
         // Then check site page
-        $page = SitePage::where('slug', $slug)->where('status', 1)->first();
 
-        if ($page) {
+        if ($slug != 'home') {
+            # code...
+            $page = SitePage::where('slug', $slug)->where('status', 1)->first();
+    
+            if ($page) {
+    
+                $settings = Setting::first();    
+                $page->image = $settings->site_image ?? null;
 
-            $settings = Setting::first();
-
-            $page->image = $settings->site_image ?? null;
-
-            return view('frontend.page', compact('page'));
+                return view('frontend.page', compact('page'));
+            }
         }
 
         abort(404);

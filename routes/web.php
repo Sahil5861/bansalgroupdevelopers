@@ -6,7 +6,7 @@ use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\Admin\{
     DashBoardController, PropertyController, LocationController, PropertyCategoryController, PropertyTypeController, NotificationController,
     ClientController, ClientDocumentController, EnquiryController,LocationEnquiryController,
-    FAQsController,ProfileController,TestimonialController,SitePagesController,
+    FAQsController,ProfileController,TestimonialController,SitePagesController, MediaController,
     EnquiryFollowupController, PropertyVisitController, BannerImageController, SettingController, EditorImageUploadController
 };
 use Illuminate\Support\Facades\Route;
@@ -151,6 +151,16 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('/testimonials/store', [TestimonialController::class, 'store'])->name('testimonials.store');
     Route::delete('/testimonials/delete', [TestimonialController::class, 'destroy'])->name('testimonials.delete');
 
+
+    // media
+    Route::get('/media', [MediaController::class, 'index'])->name('media.index');
+    Route::post('/media/folder', [MediaController::class, 'storeFolder'])->name('media.folder.store');
+    Route::put('/media/folder/{id}', [MediaController::class, 'renameFolder'])->name('media.folder.rename');
+    Route::delete('/media/folder/{id}', [MediaController::class, 'media.deleteFolder'])->name('media.folder.delete');
+    Route::post('/media/upload', [MediaController::class, 'upload'])->name('media.upload');
+    Route::put('/media/file/{id}', [MediaController::class, 'renameFile'])->name('media.file.rename');
+    Route::patch('/media/file/{id}/move', [MediaController::class, 'moveFile'])->name('media.file.move');
+    Route::delete('/media/file/{id}', [MediaController::class, 'deleteFile'])->name('media.file.delete');
 
     // Settings
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');

@@ -5,32 +5,22 @@
     {{-- Basic SEO --}}
     @php
         $site_name = isset($settings->site_name) ? $settings->site_name : env('SITE_NAME');
-        $image = isset($settings->site_logo)
-            ? asset('storage/' . $settings->site_logo)
-            : asset('frontend/images/site-logo2.png');
+        $image = isset($settings->site_logo) ? asset('storage/' . $settings->site_logo) : asset('frontend/images/site-logo2.png');
+        $page = \App\Models\SitePage::where('slug', 'home')->first();
     @endphp
-    <title>{{ $site_name }} | Buy, Sell & Rent Properties</title>
-    <meta name="title" content="{{ $site_name }} | Buy, Sell & Rent Properties">
-    <meta name="description"
-        content="Explore properties for sale and rent with {{ $site_name }}. Discover residential, commercial and investment properties, browse listings and connect with our local real estate experts.">
-    <meta name="keywords"
-        content="properties for sale, properties for rent, real estate, buy property, sell property, rental properties, residential properties, commercial properties">
-    <meta property="og:title" content="{{ $site_name }} | Buy, Sell & Rent Properties">
-    <meta property="og:description"
-        content="Explore properties for sale and rent. Browse property listings and connect with local real estate experts.">
+    
+    @isset($page->meta_content)
+        
+        {!! $page->meta_content !!}
+        <meta property="og:image" content="{{ $image }}">
+        <meta name="twitter:image" content="{{ $image }}">
+        <meta property="og:image:alt" content="{{ $site_name }} - Properties for Sale, Rent and Purchase">
 
-
-    <meta property="og:image" content="{{ $image }}">
-    <meta name="twitter:image" content="{{ $image }}">
-    <meta property="og:image:alt" content="{{ $site_name }} - Properties for Sale, Rent and Purchase">
-
-    {{-- Twitter / X Cards --}}
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $site_name }} | Buy, Sell & Rent Properties">
-    <meta name="twitter:description"
-        content="Explore properties for sale and rent. Browse listings and connect with local real estate experts.">
-
-    <meta name="twitter:image:alt" content="{{ $site_name }} - Properties for Sale and Rent">
+        {{-- Twitter / X Cards --}}
+        
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:image:alt" content="{{ $site_name }} - Properties for Sale and Rent">
+    @endisset
 @endsection
 
 

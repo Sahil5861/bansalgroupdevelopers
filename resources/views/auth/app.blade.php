@@ -25,11 +25,13 @@
         $settings = \App\Models\Setting::first();
         $site_name = isset($settings->site_name) ? $settings->site_name : env('SITE_NAME');
     @endphp
+
+    
     <div class="auth">
         <aside class="auth-visual">
             <img src="{{ asset('frontend/images/industial/industrialiamge.jpg') }}"
                 data-fb="../images/hero.jpg" alt="" onerror="this.onerror=null;this.src=this.dataset.fb;">
-            <a href="../index.html" class="brandx text-white"><i class="bi bi-water"></i><span><b>{{$site_name}}</b><small>Admin panel</small></span></a>
+            <a href="{{ route('home') }}"  class="brandx text-white"><i class="bi bi-water"></i><span><b>{{$site_name}}</b><small>Admin panel</small></span></a>
             <div class="auth-quote">
                 <h2>Good homes.<br><em>Calm workdays.</em></h2>
                 <p>Manage listings, inquiries and your team's tasks from one quiet place.</p>

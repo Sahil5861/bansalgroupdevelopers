@@ -84,6 +84,11 @@
             <i class="bi bi-gear"></i> Settings
         </a>
 
+        <a class="sb-link {{ $is('admin.media.*') }}"
+            href="{{ route('admin.media.index') }}">
+            <i class="bi bi-images"></i> Media Library
+        </a>
+
 
         {{-- <a class="sb-link {{ $is('admin.components.*') }}" href="{{ route('admin.components') }}">
             <i class="bi bi-gear"></i> Components
